@@ -1,0 +1,11 @@
+RITMO PERFEITO — como jogar
+
+1. Descompacte a pasta inteira (mantenha a pasta "musicas" ao lado do index.html).
+2. Dê dois cliques em index.html. Funciona no Chrome, Edge, Firefox e Safari, sem internet.
+3. Escolha a música, a dificuldade e toque em Iniciar jogo. Teclas: D F J K (no celular, os 4 botões).
+
+As notas seguem a música (foram detectadas na própria gravação) e mudam de lugar a cada partida.
+Os recordes ficam salvos no navegador deste aparelho.
+
+Para trocar ou acrescentar músicas: coloque o MP3 em "musicas", edite a lista em ferramentas/analisar.py
+e rode "python3 ferramentas/analisar.py" (precisa de Python, numpy e ffmpeg) para regerar musicas.js.

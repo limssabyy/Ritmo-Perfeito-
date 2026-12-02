@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ritmo Perfeito</title>
+  <meta name="theme-color" content="#0f0a1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ritmo Perfeito">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<div id="diag" role="alert" hidden></div>
+<main id="app">
+
+  <!-- TELA INICIAL -->
+  <section class="tela ativa" id="t-inicio" aria-labelledby="titulo">
+    <div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <h1 id="titulo">Ritmo<br>Perfeito</h1>
+    <p class="sub">Escolha uma música e acerte cada batida.</p>
+    <nav class="menu" aria-label="Menu principal">
+      <button class="acao" data-ir="selecao">Jogar</button>
+      <button data-ir="ajuda">Como jogar</button>
+      <button data-ir="recordes">Recordes</button>
+      <button data-ir="config">Configurações</button>
+      <button id="instalar" hidden>Instalar aplicativo</button>
+    </nav>
+    <p id="disponibilidade" class="status" role="status" aria-live="polite">Preparando a interface para uso offline…</p>
+  </section>
+
+  <!-- SELEÇÃO DE MÚSICA -->
+  <section class="tela" id="t-selecao" aria-labelledby="h-sel">
+    <header class="topo"><button class="voltar" data-ir="inicio" aria-label="Voltar ao menu">←</button><h2 id="h-sel">Escolha a música</h2></header>
+    <div id="lista-musicas" class="musicas"></div>
+    <p id="status-musica" class="ajuda" role="status" hidden></p>
+    <p id="erro" class="erro" role="alert" hidden></p>
+    <button id="previa" disabled>Ouvir prévia</button>
+    <fieldset class="seg"><legend>Dificuldade</legend>
+      <label><input type="radio" name="dif" value="facil"><span>Fácil</span></label>
+      <label><input type="radio" name="dif" value="medio"><span>Médio</span></label>
+      <label><input type="radio" name="dif" value="dificil"><span>Difícil</span></label>
+    </fieldset>
+    <button id="iniciar" class="acao grande" disabled>Iniciar jogo</button>
+  </section>
+
+  <!-- PARTIDA -->
+  <section class="tela" id="t-jogo" aria-label="Partida">
+    <div class="hud">
+      <div><span class="rot">Pontos</span><b id="pontos">0</b></div>
+      <div class="centro"><b id="combo">0</b><span class="rot">combo</span></div>
+      <div><span class="rot">Precisão</span><b id="prec">100%</b></div>
+      <button id="pausar" aria-label="Pausar">❚❚</button>
+    </div>
+    <div class="campo">
+      <canvas id="cv" aria-label="Área das notas"></canvas>
+      <div id="contagem" class="sobre" hidden></div>
+      <div id="pausa" class="sobre" hidden>
+        <span>Pausado</span>
+        <button class="acao" id="continuar">Continuar</button>
+        <button id="reiniciar">Recomeçar</button>
+        <button id="sair">Sair da partida</button>
+      </div>
+    </div>
+    <div class="pad" id="pad">
+      <button data-l="0" aria-label="Comando D">D</button>
+      <button data-l="1" aria-label="Comando F">F</button>
+      <button data-l="2" aria-label="Comando J">J</button>
+      <button data-l="3" aria-label="Comando K">K</button>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="tela" id="t-resultados" aria-labelledby="h-res">
+    <h2 id="h-res" class="centrado">Resultado</h2>
+    <p id="r-musica" class="nome centrado"></p>
+    <div id="r-rank" class="rank" aria-label="Classificação"></div>
+    <p id="r-novo" class="novo" hidden>Novo recorde!</p>
+    <div class="painel grade">
+      <div><span class="rot">Pontuação</span><b id="r-pontos"></b></div>
+      <div><span class="rot">Precisão</span><b id="r-prec"></b></div>
+      <div><span class="rot">Maior combo</span><b id="r-combo"></b></div>
+      <div><span class="rot">Acertos / erros</span><b id="r-ae"></b></div>
+      <div class="c-perfect"><span class="rot">Perfect</span><b id="r-perfect"></b></div>
+      <div class="c-great"><span class="rot">Great</span><b id="r-great"></b></div>
+      <div class="c-good"><span class="rot">Good</span><b id="r-good"></b></div>
+      <div class="c-miss"><span class="rot">Miss</span><b id="r-miss"></b></div>
+    </div>
+    <button id="de-novo" class="acao grande">Jogar novamente</button>
+    <button data-ir="inicio">Voltar ao menu</button>
+  </section>
+
+  <!-- RECORDES -->
+  <section class="tela" id="t-recordes" aria-labelledby="h-rec">
+    <header class="topo"><button class="voltar" data-ir="inicio" aria-label="Voltar ao menu">←</button><h2 id="h-rec">Recordes</h2></header>
+    <div id="lista-recordes"></div>
+  </section>
+
+  <!-- COMO JOGAR -->
+  <section class="tela" id="t-ajuda" aria-labelledby="h-aj">
+    <header class="topo"><button class="voltar" data-ir="inicio" aria-label="Voltar ao menu">←</button><h2 id="h-aj">Como jogar</h2></header>
+    <div class="painel texto">
+      <p>1. Escolha uma das músicas e a dificuldade.</p>
+      <p>2. Na partida, as notas descem até a linha. Aperte <b>D F J K</b> no teclado, ou toque nos quatro botões, quando a nota chegar na linha.</p>
+      <p>3. Perfect vale 100 pontos, Great 70 e Good 40. Nota perdida ou toque fora de hora é Miss e quebra o combo.</p>
+      <p>4. As notas mudam de lugar a cada partida, mas sempre seguem a música.</p>
+    </div>
+  </section>
+
+  <!-- CONFIGURAÇÕES -->
+  <section class="tela" id="t-config" aria-labelledby="h-cfg">
+    <header class="topo"><button class="voltar" data-ir="inicio" aria-label="Voltar ao menu">←</button><h2 id="h-cfg">Configurações</h2></header>
+    <div class="painel">
+      <label class="chk"><input type="checkbox" id="c-sfx"> Sons de acerto</label>
+      <label for="c-vol">Volume dos sons de acerto</label>
+      <input id="c-vol" type="range" min="0" max="1" step="0.05">
+      <button id="c-limpar" style="width:100%;margin-top:18px">Apagar todos os recordes</button>
+      <p id="c-msg" class="ajuda" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+<script src="./musicas.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
